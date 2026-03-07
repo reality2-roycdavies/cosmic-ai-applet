@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name=AI Assistant
+Comment=Local AI assistant status and quick access
+GenericName=AI Assistant
+Exec=cosmic-ai-applet
+Icon=io.github.reality2_roycdavies.cosmic-ai-applet
+Terminal=false
+Type=Application
+Categories=System;Utility;
+Keywords=ai;assistant;ollama;llm;cosmic;
+OnlyShowIn=COSMIC;
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto

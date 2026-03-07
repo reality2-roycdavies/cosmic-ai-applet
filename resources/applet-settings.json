@@ -1,0 +1,6 @@
+{
+    "name": "AI Assistant",
+    "icon": "io.github.reality2_roycdavies.cosmic-ai-applet-symbolic",
+    "applet_id": "io.github.reality2_roycdavies.cosmic-ai-applet",
+    "settings_cmd": "cosmic-ai-applet --settings-standalone"
+}
