@@ -29,12 +29,16 @@ install-local:
     cargo build --release
 
     echo "Stopping any running instances..."
-    pkill -x "cosmic-ai-applet" 2>/dev/null || true
+    pkill -x "$(printf '%.15s' 'cosmic-ai-applet')" 2>/dev/null || true
     sleep 1
 
     mkdir -p ~/.local/bin
     rm -f ~/.local/bin/{{name}}
     cp target/release/{{name}} ~/.local/bin/
+
+    # The panel restarts a stopped applet at once, possibly before the new
+    # binary was in place, so stop it again now that it is.
+    pkill -x "$(printf '%.15s' '{{name}}')" 2>/dev/null || true
 
     mkdir -p ~/.local/share/applications
     cp resources/{{appid}}.desktop ~/.local/share/applications/

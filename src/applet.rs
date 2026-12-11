@@ -1,7 +1,7 @@
 use cosmic::app::{Core, Task};
 use cosmic::iced::window::Id;
 use cosmic::iced::{Alignment, Length, Rectangle};
-use cosmic::iced_runtime::core::window;
+use cosmic::iced::window;
 use cosmic::surface::action::{app_popup, destroy_popup};
 use cosmic::widget::{self, text};
 use cosmic::Element;
@@ -19,7 +19,7 @@ pub enum Message {
     StatusCheck,
     StatusResult(BackendStatus),
     PopupClosed(Id),
-    Surface(cosmic::surface::Action),
+    Surface(cosmic::surface::Action<Message>),
     OpenTerminal,
     OpenSettings,
 }
@@ -101,9 +101,7 @@ impl cosmic::Application for AiApplet {
             }
 
             Message::Surface(action) => {
-                return cosmic::task::message(cosmic::Action::Cosmic(
-                    cosmic::app::Action::Surface(action),
-                ));
+                return cosmic::task::message(cosmic::Action::Surface(action));
             }
 
             Message::OpenTerminal => {
@@ -162,6 +160,7 @@ impl cosmic::Application for AiApplet {
                     Message::Surface(destroy_popup(id))
                 } else {
                     Message::Surface(app_popup::<AiApplet>(
+                        |_| Default::default(),
                         move |state: &mut AiApplet| {
                             let new_id = Id::unique();
                             state.popup = Some(new_id);
@@ -243,11 +242,11 @@ impl AiApplet {
             "\u{25CB} OpenAI: not configured"
         };
 
-        widget::column()
+        widget::Column::new()
             .push(text::body(name))
             .push(widget::divider::horizontal::default())
             .push(
-                widget::column()
+                widget::Column::new()
                     .push(text::caption(ollama_label))
                     .push(text::caption(claude_label))
                     .push(text::caption(openai_label))
@@ -255,7 +254,7 @@ impl AiApplet {
             )
             .push(widget::divider::horizontal::default())
             .push(
-                widget::row()
+                widget::Row::new()
                     .push(widget::button::standard("Terminal").on_press(Message::OpenTerminal))
                     .push(cosmic::iced::widget::Space::new().width(Length::Fill))
                     .push(widget::button::standard("Settings...").on_press(Message::OpenSettings))
