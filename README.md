@@ -87,6 +87,10 @@ The applet has its own config at `~/.config/cosmic-ai-applet/config.json`:
 
 Settings can be changed via the cosmic-applet-settings hub or by editing the config file directly.
 
+### Cloud backends
+
+The settings page also configures the assistant itself: Claude and OpenAI API keys and models, and the Ollama model. These are stored in cosmic-ai's config, `~/.config/cosmic-ai/config.json` (readable by you only), the same file the `ai set ...` commands change. A stored key is never shown again; enter a new one to replace it, or use the Remove Key button.
+
 ## Uninstalling
 
 ```bash

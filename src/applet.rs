@@ -283,10 +283,10 @@ async fn check_backends(ollama_url: &str) -> BackendStatus {
                     .to_string();
                 let claude = val.get("claude_api_key")
                     .and_then(|v| v.as_str())
-                    .is_some();
+                    .is_some_and(|s| !s.trim().is_empty());
                 let openai = val.get("openai_api_key")
                     .and_then(|v| v.as_str())
-                    .is_some();
+                    .is_some_and(|s| !s.trim().is_empty());
                 (name, claude, openai)
             } else {
                 ("ai".into(), false, false)
