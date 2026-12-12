@@ -2,5 +2,9 @@
     "name": "AI Assistant",
     "icon": "io.github.reality2_roycdavies.cosmic-ai-applet-symbolic",
     "applet_id": "io.github.reality2_roycdavies.cosmic-ai-applet",
-    "settings_cmd": "cosmic-ai-applet --settings-standalone"
+    "settings_cmd": "cosmic-ai-applet --settings-standalone",
+    "protocol_version": 1,
+    "version": "0.1.2",
+    "developer": "Roy C. Davies",
+    "repository": "https://github.com/reality2-roycdavies/cosmic-ai-applet"
 }
