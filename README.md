@@ -1,4 +1,4 @@
-# cosmic-ai-applet
+# AI Assistant for COSMIC
 
 A COSMIC desktop panel applet for the [cosmic-ai](https://github.com/reality2-roycdavies/cosmic-ai) local AI assistant.
 
@@ -8,32 +8,19 @@ Shows the current status of your AI backends at a glance and provides quick acce
 
 - **Status indicator**: Shows whether ollama is running, which model is loaded, and whether Claude/OpenAI API keys are configured
 - **Quick terminal**: Opens a terminal with your AI assistant ready to go (uses the name you configured — e.g. `alfred`)
-- **Settings integration**: Works with [cosmic-applet-settings](https://github.com/reality2-roycdavies/cosmic-applet-settings) hub
+- **Settings integration**: Works with [COSMIC Extras](https://github.com/reality2-roycdavies/cosmic-applet-settings)
 - **Auto-refresh**: Checks backend status every 5 seconds
 - **Tooltip**: Hover to see status without opening the popup
 
-## Screenshot
+## Settings preview
 
-When added to the COSMIC panel, the applet shows a small icon. Click it to see:
-
-```
- ┌──────────────────────────────┐
- │ alfred                       │
- │──────────────────────────────│
- │ ● Ollama: online (llama3.2) │
- │ ○ Claude: not configured    │
- │ ○ OpenAI: not configured    │
- │──────────────────────────────│
- │ [Terminal]      [Settings...] │
- └──────────────────────────────┘
-```
+![AI Assistant settings in COSMIC Extras](screenshots/settings-inline.png)
 
 ## Prerequisites
 
-- **Rust** (edition 2021+)
-- **cosmic-ai** installed and configured (`~/.config/cosmic-ai/config.json` must exist)
-- **COSMIC desktop** environment
-- **just** command runner
+- COSMIC desktop, Git, a current stable Rust toolchain (1.93 or later) and [just](https://github.com/casey/just).
+- [Ollama](https://ollama.com/) with a downloaded model for local inference.
+- [COSMIC Extras](https://github.com/reality2-roycdavies/cosmic-applet-settings) for the graphical settings page. Without it, the standalone settings command prints the applet configuration to the terminal.
 
 ### Build dependencies
 
@@ -51,7 +38,22 @@ sudo pacman -S pkg-config openssl dbus base-devel \
     wayland libxkbcommon libinput
 ```
 
-## Building & Installing
+## Install the assistant first
+
+The panel applet launches the [cosmic-ai](https://github.com/reality2-roycdavies/cosmic-ai) command in a terminal. Ensure `~/.local/bin` is on your desktop session’s PATH. If you already use cosmic-ai, skip to the applet installation.
+
+With Ollama running, download a model and set up the assistant. You can substitute a model you already have.
+
+```sh
+ollama pull llama3.2
+git clone https://github.com/reality2-roycdavies/cosmic-ai.git
+(cd cosmic-ai && just install-local)
+"$HOME/.local/bin/ai"
+```
+
+Complete the first-run prompts. Select the model you downloaded. Cloud keys are optional. Exit the assistant before continuing.
+
+## Install the panel applet
 
 ```bash
 git clone https://github.com/reality2-roycdavies/cosmic-ai-applet.git
@@ -67,7 +69,9 @@ This builds the release binary and installs:
 
 ## Adding to your panel
 
-After installation, right-click on the COSMIC panel and select "Add Applet". Find "AI Assistant" in the list and add it.
+Open **COSMIC Settings → Desktop → Panel**, configure the applets and add **AI Assistant**. Click its icon to check the backend status. **Terminal** opens a session using the assistant name you chose. **Settings** opens COSMIC Extras.
+
+If the terminal opens but cannot start the assistant, check that the configured name is available as an executable on your desktop session’s PATH. The applet invokes it directly.
 
 ## Configuration
 
@@ -85,7 +89,7 @@ The applet has its own config at `~/.config/cosmic-ai-applet/config.json`:
 - **Ollama URL**: Where to reach the ollama API (default: `http://localhost:11434`)
 - **Terminal**: Which terminal emulator to use when opening AI sessions. Supported: `cosmic-term`, `kitty`, `alacritty`, `foot`, `gnome-terminal`
 
-Settings can be changed via the cosmic-applet-settings hub or by editing the config file directly.
+Settings can be changed via COSMIC Extras or by editing the config file directly.
 
 ### Cloud backends
 
@@ -100,8 +104,8 @@ just uninstall-local
 ## Related projects
 
 - [cosmic-ai](https://github.com/reality2-roycdavies/cosmic-ai) — The AI assistant CLI and daemon
-- [cosmic-applet-settings](https://github.com/reality2-roycdavies/cosmic-applet-settings) — Unified settings hub for custom COSMIC applets
+- [COSMIC Extras](https://github.com/reality2-roycdavies/cosmic-applet-settings) — Unified settings hub for custom COSMIC applets
 
 ## License
 
-GPL-3.0
+[GNU GPL version 3](LICENSE)

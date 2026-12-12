@@ -13,8 +13,8 @@ fn print_help() {
 Usage: cosmic-ai-applet [OPTIONS]
 
 Options:
-    -s, --settings           Open settings (via hub or standalone)
-    --settings-standalone    Open standalone settings window
+    -s, --settings           Open COSMIC Extras or print the applet configuration
+    --settings-standalone    Print the applet configuration as JSON
     -h, --help               Show this help message
     -v, --version            Show version information
 
